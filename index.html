@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f6f4">
+  <meta name="description" content="MAEVRO — A space for people, ideas and perspectives.">
+  <title>MAEVRO — Connect. Share. Discover.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" data-page="Home"><span class="brand-mark">M</span><span>MAEVRO</span></a>
+    <p class="nav-label">YOUR SPACE</p>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-page="Home"><span data-icon="house"></span>Home</button>
+      <button class="nav-link" data-page="Discover"><span data-icon="compass"></span>Discover</button>
+      <button class="nav-link" data-page="Messages"><span data-icon="message-circle"></span>Messages</button>
+      <button class="nav-link" data-page="Saved"><span data-icon="bookmark"></span>Saved</button>
+      <button class="nav-link" data-page="Profile"><span data-icon="user-round"></span>Profile</button>
+      <button class="nav-link" data-page="AI"><span data-icon="sparkles"></span>Mastercommerce AI</button>
+    </nav>
+    <button class="create-button" id="openComposer"><span data-icon="plus"></span>Create post</button>
+    <div class="sidebar-bottom">
+      <button class="nav-link" data-page="Settings"><span data-icon="settings"></span>Settings</button>
+      <button class="mini-profile profile-trigger" id="profileButton">
+        <span class="avatar" id="sidebarAvatar">M</span>
+        <span><b id="sidebarName">Guest</b><small id="sidebarHandle">Sign in to MAEVRO</small></span>
+        <span class="more" data-icon="chevron-right"></span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" data-icon="menu"></button>
+      <a class="mobile-brand" href="#" data-page="Home">MAEVRO</a>
+      <label class="search-box"><span data-icon="search"></span><input id="searchInput" type="search" placeholder="Search posts and people" aria-label="Search posts and people"></label>
+      <button class="top-icon" id="notificationsButton" aria-label="Notifications"><span data-icon="bell"></span></button>
+      <button class="avatar small profile-trigger" id="topAvatar" aria-label="Open profile">M</button>
+    </header>
+
+    <div class="content-grid">
+      <section class="feed-column" id="pageContent">
+        <div class="page-heading">
+          <div><p class="eyebrow">YOUR COMMUNITY</p><h1 id="pageTitle">A space to connect.</h1><p class="subheading" id="pageSubtitle">Discover people and ideas worth your attention.</p></div>
+          <button class="round-action" id="openComposer2" aria-label="Create post"><span data-icon="plus"></span></button>
+        </div>
+        <div class="prompt-card" id="promptCard">
+          <span class="avatar" id="composerAvatar">M</span>
+          <button id="promptComposer">Share something with your community...</button>
+          <button class="media-shortcut" id="promptMedia" aria-label="Add media"><span data-icon="image"></span></button>
+        </div>
+        <div class="feed-toolbar"><span id="feedLabel">YOUR FEED</span><button id="feedMode">Latest <span data-icon="chevron-down"></span></button></div>
+        <div id="posts" aria-live="polite"><div class="loading-state">Loading your feed…</div></div>
+      </section>
+
+      <aside class="right-column">
+        <section class="welcome-card"><p class="eyebrow">A DIFFERENT KIND OF SOCIAL</p><h2>Make space for what matters.</h2><p>People, ideas and perspectives — all in one place.</p><div class="welcome-footer"><span>MAEVRO</span><span>CONNECT · DISCOVER</span></div></section>
+        <section class="side-card" id="communityCard"><div class="side-heading"><h3>Build your community</h3></div><p class="side-copy">Follow people whose ideas interest you. Their public posts will become part of your feed.</p><button class="secondary-button" data-page="Discover">Explore people</button></section>
+        <footer class="footer-links">About · Community guidelines · Privacy · Terms<br>© 2026 MAEVRO</footer>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<nav class="mobile-nav" aria-label="Mobile navigation">
+  <button class="active" data-page="Home" aria-label="Home"><span data-icon="house"></span></button>
+  <button data-page="Discover" aria-label="Discover"><span data-icon="compass"></span></button>
+  <button id="mobileCreate" aria-label="Create post"><span data-icon="plus"></span></button>
+  <button data-page="Messages" aria-label="Messages"><span data-icon="message-circle"></span></button>
+  <button data-page="Profile" aria-label="Profile"><span data-icon="user-round"></span></button>
+</nav>
+
+<div class="modal-backdrop hidden" id="composerModal">
+  <section class="composer-modal" role="dialog" aria-modal="true" aria-labelledby="composerTitle">
+    <div class="modal-heading"><h2 id="composerTitle">Create a post</h2><button id="closeComposer" aria-label="Close"><span data-icon="x"></span></button></div>
+    <div class="composer-user"><span class="avatar small" id="modalAvatar">M</span><b id="modalName">Your profile</b></div>
+    <textarea id="postText" maxlength="2000" placeholder="What's on your mind?" aria-label="Post text"></textarea>
+    <label class="visibility-label">Who can see this?
+      <select id="postVisibility"><option value="public">Everyone</option><option value="followers">Followers</option><option value="private">Only me</option></select>
+    </label>
+    <div class="composer-tools"><label class="upload-label"><span data-icon="image"></span> Add image<input id="postImage" type="file" accept="image/jpeg,image/png,image/webp" hidden></label><span id="uploadName">No image selected</span></div>
+    <button class="publish-button" id="publishPost" disabled>Publish post</button>
+    <p class="form-message" id="composerMessage" role="status"></p>
+  </section>
+</div>
+
+<div class="modal-backdrop hidden" id="authModal">
+  <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-heading"><div><p class="eyebrow">WELCOME TO MAEVRO</p><h2 id="authTitle">Sign in to continue</h2></div><button id="closeAuth" aria-label="Close"><span data-icon="x"></span></button></div>
+    <div class="auth-tabs"><button class="selected" data-auth-mode="login">Sign in</button><button data-auth-mode="signup">Create account</button></div>
+    <form id="authForm">
+      <label id="usernameField" class="hidden">Username<input id="authUsername" minlength="3" maxlength="30" autocomplete="username" placeholder="yourname"></label>
+      <label>Email address<input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+      <label>Password<input id="authPassword" type="password" minlength="8" autocomplete="current-password" required placeholder="At least 8 characters"></label>
+      <button class="publish-button" id="authSubmit" type="submit">Sign in</button>
+    </form>
+    <button class="text-button" id="forgotPassword">Forgot password?</button>
+    <p class="form-message" id="authMessage" role="status"></p>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
