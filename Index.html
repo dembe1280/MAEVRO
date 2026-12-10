@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>MAEVRO</title>
+<meta name="claude:search" content="MAEVRO is an offline messaging app interface for nearby Bluetooth devices. It has chats, a conversation view, contacts, settings and an about screen in black, white and grey. Similar to a minimal messenger.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#0a0a0a;--mute:#6b6b6b;--soft:#f1f1f1;--line:#e6e6e6;--out:#0a0a0a;--outt:#fff;--inb:#ececec;--ok:#16a34a;color-scheme:light;box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0a;--fg:#f5f5f5;--mute:#9a9a9a;--soft:#1c1c1c;--line:#2a2a2a;--out:#f5f5f5;--outt:#0a0a0a;--inb:#242424;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0a0a;--fg:#f5f5f5;--mute:#9a9a9a;--soft:#1c1c1c;--line:#2a2a2a;--out:#f5f5f5;--outt:#0a0a0a;--inb:#242424;color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--fg);font:16px/1.35 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+#app{max-width:480px;height:100%;margin:0 auto;display:flex;flex-direction:column;position:relative;padding-top:env(safe-area-inset-top,0px)}
+h1,h2,.serif{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:800}
+main{flex:1;overflow-y:auto;padding:0 18px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 0 10px}
+.big{font-size:34px;letter-spacing:.5px}.mid{font-size:26px;text-align:center}
+.fab{width:40px;height:40px;border-radius:50%;background:var(--out);color:var(--outt);display:grid;place-items:center}
+.search{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:22px;padding:0 14px;height:44px;margin:6px 0 10px;color:var(--mute)}
+.search input{flex:1;border:0;background:none;font:inherit;color:var(--fg);outline:0}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.av{width:50px;height:50px;border-radius:50%;background:var(--out);color:var(--outt);display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}
+.av.g{background:#8a8a8a;color:#fff}
+.grow{flex:1;min-width:0}.nm{font-weight:700}.pv{color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;color:var(--mute);font-size:13px}
+.badge{min-width:20px;height:20px;border-radius:10px;background:var(--out);color:var(--outt);font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 6px}
+.empty{text-align:center;color:var(--mute);padding:60px 20px}.empty b{display:block;color:var(--fg);font-size:18px;margin-bottom:6px}
+nav{display:flex;border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--mute)}
+nav button.on{color:var(--fg);font-weight:700}nav button.on svg{fill:currentColor}
+.chead{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 6px}.chead h2{font-size:26px}
+.msgs{flex:1;overflow-y:auto;padding:10px 18px;display:flex;flex-direction:column;gap:12px}
+.day{text-align:center;color:var(--mute);margin:14px 0 4px}
+.b{max-width:78%;padding:10px 16px;border-radius:20px;font-size:17px;word-break:break-word}
+.b small{display:block;font-size:13px;opacity:.7;margin-top:4px}
+.b.o{align-self:flex-end;background:var(--out);color:var(--outt)}.b.i{align-self:flex-start;background:var(--inb)}
+.comp{display:flex;gap:10px;padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.comp input{flex:1;height:48px;border:1px solid var(--line);border-radius:24px;padding:0 18px;font:inherit;background:var(--bg);color:var(--fg)}
+.send{width:48px;height:48px;border-radius:50%;background:var(--out);color:var(--outt);display:grid;place-items:center}
+h3{font-size:18px;margin:20px 0 8px}
+.card{background:var(--soft);border-radius:16px;overflow:hidden}
+.ln{display:flex;align-items:center;gap:14px;padding:14px;border-bottom:1px solid var(--line);width:100%;text-align:left}.ln:last-child{border:0}
+.ln .grow small{display:block;color:var(--mute)}.on-t{color:var(--ok)!important}
+.sw{width:50px;height:30px;border-radius:15px;background:#c9c9c9;position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.sw.on{background:var(--out)}.sw.on::after{left:23px;background:var(--outt)}
+.logo{width:120px;height:120px;border-radius:28px;background:#0a0a0a;color:#fff;display:grid;place-items:center;margin:14px auto 8px}
+.logo svg{width:70px;height:70px;stroke-width:3.2}
+.ctr{text-align:center}.kv{display:flex;justify-content:space-between;gap:16px;padding:12px 0;align-items:center}.kv span:last-child{text-align:right}
+.note{background:var(--soft);border-radius:16px;padding:14px;display:flex;gap:12px;color:var(--mute);margin:12px 0;font-size:14px}
+.pill{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:18px;padding:11px 16px;width:100%;margin-bottom:8px;font-size:14px}
+.mod{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;z-index:5}
+.sheet{background:var(--bg);width:100%;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px}
+.sheet input{height:46px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font:inherit;background:var(--bg);color:var(--fg)}
+.btn{height:46px;border-radius:23px;background:var(--out);color:var(--outt);font-weight:700}.err{color:#c0392b;font-size:14px;min-height:18px}
+.toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:var(--out);color:var(--outt);padding:10px 18px;border-radius:20px;font-size:14px;z-index:9}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script></head><body><div id="app"></div>
+<script>
+const P={chat:'M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z',users:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14a6 6 0 0 1 3.5 6',gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1.5-2-3.5-2.3.8a7 7 0 0 0-1.7-1L14.5 4h-4l-.5 2.8a7 7 0 0 0-1.7 1L6 7 4 10.500 6 12a7 7 0 0 0 0 2l-2 1.500 2 3.500 2.300-.8a7 7 0 0 0 1.700 1l.5 2.800h4l.5-2.800a7 7 0 0 0 1.700-1l2.300.8 2-3.500-2-1.500a7 7 0 0 0 0-2z',info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8v.01',plus:'M12 5v14M5 12h14',search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.500-4.500',back:'M19 12H5M11 5l-7 7 7 7',x:'M6 6l12 12M18 6L6 18',send:'M21 3L10 14M21 3l-7 18-4-7-7-4z',copy:'M9 9h10v12H9zM5 15V3h10',chev:'M9 5l7 7-7 7',bt:'M7 7l10 10-5 5V2l5 5L7 17',wave:'M12 12v.01M8.500 8.500a5 5 0 0 0 0 7M15.500 8.500a5 5 0 0 1 0 7M5.500 5.500a9 9 0 0 0 0 13M18.500 5.500a9 9 0 0 1 0 13',moon:'M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z',bell:'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',shield:'M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z',trash:'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14',out:'M9 21H5V3h4M16 17l5-5-5-5M21 12H9',box:'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',copyr:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM14.500 9.500a3 3 0 1 0 0 5',M:'M4 19V5l8 9 8-9v14'};
+const ic=(n,x='')=>`<svg class="i" viewBox="0 0 24 24" ${x}><path d="${P[n]}"/></svg>`;
+const $=document.getElementById('app'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Transport interface: a native Capacitor BLE plugin sets window.MaevroTransport. In a browser it is null, so nothing is ever faked.
+const T=1;
+const KEY='maevro.v1';let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S){const a=new Uint8Array(6);crypto.getRandomValues(a);const c='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+ S={id:'',contacts:[],msgs:{},unread:{},dark:false,notif:true}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let tab='chats',cur=null,q='',modal=null;
+const hm=t=>new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false});
+const dl=t=>{const d=new Date(t),n=new Date(),y=new Date(n-864e5);return d.toDateString()==n.toDateString()?'Today':d.toDateString()==y.toDateString()?'Yesterday':d.toLocaleDateString([],{day:'numeric',month:'short'})};
+const when=t=>{const l=dl(t);return l=='Today'?hm(t):l};
+const nm=c=>c.name||c.mid;
+function theme(){document.documentElement.dataset.theme=S.dark?'dark':'light'}
+function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;$.append(e);setTimeout(()=>e.remove(),1800)}
+function nav(){return`<nav>${[['chats','chat','Chats'],['contacts','users','Contacts'],['settings','gear','Settings'],['about','info','About']].map(([k,i,l])=>`<button data-t="${k}" class="${tab==k?'on':''}">${ic(i)}${l}</button>`).join('')}</nav>`}
+function chats(){
+ const list=S.contacts.filter(c=>S.msgs[c.id]?.length&&nm(c).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>S.msgs[b.id].at(-1).t-S.msgs[a.id].at(-1).t);
+ return`<main><div class="top"><h1 class="big">MAEVRO</h1><button class="fab" id="new" aria-label="New conversation">${ic('plus')}</button></div>
+ <label class="search">${ic('search')}<input id="q" placeholder="Search chats..." value="${esc(q)}"></label>
+ ${list.length?list.map(c=>{const m=S.msgs[c.id].at(-1),u=S.unread[c.id]||0;return`<button class="row" data-c="${c.id}"><div class="av">${esc(nm(c)[0].toUpperCase())}</div><div class="grow"><div class="nm">${esc(nm(c))}</div><div class="pv">${esc(m.x)}</div></div><div class="meta"><span>${when(m.t)}</span>${u?`<span class="badge">${u}</span>`:''}</div></button>`}).join(''):
+ `<div class="empty"><b>No conversations yet</b>Tap + and enter a MAEVRO ID to start a chat.</div>`}</main>`}
+function conv(){
+ const c=S.contacts.find(x=>x.id==cur),ms=S.msgs[cur]||[];let last='';
+ return`<div class="chead"><button id="bk" aria-label="Back">${ic('back')}</button><h2>${esc(nm(c))}</h2><button id="bk2" aria-label="Close">${ic('x')}</button></div>
+ <div class="msgs" id="ml">${ms.length?ms.map(m=>{const d=dl(m.t),h=d!=last?`<div class="day">${d}</div>`:'';last=d;return h+`<div class="b ${m.o?'o':'i'}">${esc(m.x)}<small>${hm(m.t)}${m.o?' · '+m.s:''}</small></div>`}).join(''):`<div class="empty"><b>${esc(nm(c))}</b>Messages are end-to-end encrypted.</div>`}</div>
+ <div class="comp"><input id="mi" placeholder="Write a message" autocomplete="off"><button class="send" id="sd" aria-label="Send">${ic('send')}</button></div>`}
+function contacts(){return`<main><div class="top"><h1 class="big">Contacts</h1><button class="fab" id="new" aria-label="Add contact">${ic('plus')}</button></div>
+ ${S.contacts.length?S.contacts.map(c=>`<button class="row" data-c="${c.id}"><div class="av g">${esc(nm(c)[0].toUpperCase())}</div><div class="grow"><div class="nm">${esc(nm(c))}</div><div class="pv">${c.mid} · Not verified</div></div>${ic('chev')}</button>`).join(''):`<div class="empty"><b>No contacts yet</b>Add a person by their MAEVRO ID. Verify them in person before trusting a chat.</div>`}</main>`}
+function settings(){const sw=(k,i,l)=>`<div class="ln" style="padding:12px 14px"><span>${ic(i)}</span><span class="grow">${l}</span><button class="sw ${S[k]?'on':''}" data-s="${k}" role="switch" aria-checked="${!!S[k]}" aria-label="${l}"></button></div>`;
+ const lk=(i,l,id)=>`<button class="ln" id="${id}">${ic(i)}<span class="grow">${l}</span>${ic('chev')}</button>`;
+ return`<main><div class="top" style="justify-content:center"><h1 class="mid">Settings</h1></div>
+ <h3>Account</h3><div class="card"><button class="ln" id="cp"><span class="av" style="width:44px;height:44px;background:var(--bg);color:var(--fg)">${ic('user')}</span><span class="grow"><small>Your ID</small>${S.id}</span>${ic('copy')}</button></div>
+ <h3>Connection</h3><div class="card"><div class="ln">${ic('bt')}<span class="grow">Server<small>${live?'<span class="on-t">Connected</span>':'Offline. Messages cannot send.'}</small></span></div>
+ <div class="ln">${ic('wave')}<span class="grow">Encryption<small>End-to-end</small></span></div></div>
+ <h3>App Preferences</h3><div class="card">${sw('dark','moon','Dark Mode')}${sw('notif','bell','Notifications')}${lk('shield','Privacy &amp; Security','pv')}${lk('trash','Clear Cache','cc')}${lk('out','Log Out','lo')}</div><div style="height:16px"></div></main>`}
+function about(){return`<main><div class="top" style="justify-content:center"><h1 class="mid">About</h1></div>
+ <div class="ctr"><div class="logo">${ic('M')}</div><h1 class="big" style="font-size:32px">MAEVRO</h1><p style="margin-top:6px">Developed by<br>PD | Web &amp; App Development</p></div>
+ <h3 style="margin-top:24px">App Information</h3>
+ <div class="kv"><span>${ic('box')}&nbsp; Version</span><span>1.0.0</span></div><div class="kv"><span>${ic('shield')}&nbsp; Developer</span><span>PD | Web &amp; App<br>Development</span></div><div class="kv"><span>${ic('copyr')}&nbsp; Copyright</span><span>2026</span></div>
+ <div class="note">${ic('bt')}<span>MAEVRO is a private messaging app. Messages are encrypted on your device before they are sent, so the server stores only unreadable data.</span></div>
+ <button class="pill" data-d="Privacy Policy">Privacy Policy ${ic('chev','style="width:16px;height:16px"')}</button><button class="pill" data-d="Terms of Use">Terms of Use ${ic('chev','style="width:16px;height:16px"')}</button><div style="height:16px"></div></main>`}
+function sheet(){if(!modal)return'';if(modal.k=='add')return`<div class="mod" id="mm"><div class="sheet"><h2 style="font-size:22px">New conversation</h2><input id="ai" placeholder="MAEVRO-XXXXXX" autocapitalize="characters" autocomplete="off"><input id="an" placeholder="Name (optional)"><div class="err" id="er"></div><button class="btn" id="ad">Start chat</button></div></div>`;
+ return`<div class="mod" id="mm"><div class="sheet"><h2 style="font-size:22px">${modal.k}</h2><p style="color:var(--mute)">${modal.t}</p><button class="btn" id="ok">Close</button></div></div>`}
+const DOC={'Privacy Policy':'Messages are encrypted on your device. The server stores encrypted messages, public keys and an encrypted copy of your private key.','Terms of Use':'Use MAEVRO lawfully. Delivery needs an internet connection and is not guaranteed.','Privacy &amp; Security':'Your private key is stored on the server only in encrypted form, and only your code unlocks it. Verify each contact in person before relying on a chat.'};
+function draw(){theme();$.innerHTML=(newCode||!me?authView():cur?conv():tab=='chats'?chats():tab=='contacts'?contacts():tab=='settings'?settings():about())+(cur||newCode||!me?'':nav())+sheet();
+ const g=s=>$.querySelector(s),all=s=>$.querySelectorAll(s);
+ bindAuth(g);all('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()});
+ all('[data-c]').forEach(b=>b.onclick=()=>{cur=b.dataset.c;S.unread[cur]=0;save();draw();markSeen(cur);const l=g('#ml');l&&(l.scrollTop=l.scrollHeight)});
+ g('#new')&&(g('#new').onclick=()=>{modal={k:'add'};draw();g('#ai').focus()});
+ g('#q')&&(g('#q').oninput=e=>{q=e.target.value;const p=e.target.selectionStart;draw();const n=g('#q');n.focus();n.setSelectionRange(p,p)});
+ if(cur){g('#bk').onclick=g('#bk2').onclick=()=>{cur=null;draw()};
+  const go=()=>{const i=g('#mi'),x=i.value.trim();if(!x)return;sendMsg(cur,x);const l=g('#ml');l.scrollTop=l.scrollHeight;g('#mi').focus()};
+  g('#sd').onclick=go;g('#mi').onkeydown=e=>e.key=='Enter'&&go()}
+ all('[data-s]').forEach(b=>b.onclick=()=>{S[b.dataset.s]=!S[b.dataset.s];save();draw()});
+ g('#cp')&&(g('#cp').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(S.id):Promise.reject()).then(()=>toast('ID copied'),()=>toast('Copy failed. Select the ID manually.'))});
+ g('#pv')&&(g('#pv').onclick=()=>{modal={k:'Privacy &amp; Security',t:DOC['Privacy &amp; Security']};draw()});
+ g('#cc')&&(g('#cc').onclick=()=>{S.msgs={};S.unread={};save();toast('Cache cleared');loadAll()});
+ g('#lo')&&(g('#lo').onclick=()=>{if(confirm('Log out? You will need your sign-in code to return.')){logout()}});
+ all('[data-d]').forEach(b=>b.onclick=()=>{modal={k:b.dataset.d,t:DOC[b.dataset.d]};draw()});
+ g('#ok')&&(g('#ok').onclick=()=>{modal=null;draw()});
+ g('#mm')&&(g('#mm').onclick=e=>{if(e.target.id=='mm'){modal=null;draw()}});
+ g('#ad')&&(g('#ad').onclick=()=>{const id=g('#ai').value.trim().toUpperCase(),n=g('#an').value.trim();
+  if(!/^MAEVRO-[A-Z0-9]{6}$/.test(id))return g('#er').textContent='Enter an ID like MAEVRO-8F42K9.';
+  if(id==S.id)return g('#er').textContent='That is your own ID.';
+  addContact(id,n).then(u=>{if(!u)return g('#er').textContent='No one has that ID.';modal=null;cur=u;tab='chats';draw()})})}
+const CFG={url:'https://trjltldyuexzpdlkigma.supabase.co',key:'sb_publishable_cmGl90T4O3LDeNFxVOR6Vw_fg5S648E'};
+let live=false,sb,me,PK,newCode='';const PR={};
+const enc=new TextEncoder(),dec=new TextDecoder(),cr=crypto.subtle,AL='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),cap=s=>s[0].toUpperCase()+s.slice(1);
+const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return[...a].map(x=>AL[x%AL.length]).join('')};
+const ECK={name:'ECDH',namedCurve:'P-256'};
+async function kdf(c,salt){const k=await cr.importKey('raw',enc.encode(c),'PBKDF2',false,['deriveBits']);return cr.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:200000,hash:'SHA-256'},k,256)}
+async function creds(c){c=c.replace(/\s/g,'').toUpperCase();return{c,email:hex(await cr.digest('SHA-256',enc.encode('e'+c))).slice(0,32)+'@users.maevro.app',password:hex(await kdf(c,'maevro-auth'))}}
+const wk=async c=>cr.importKey('raw',await kdf(c,'maevro-wrap'),'AES-GCM',false,['encrypt','decrypt']);
+async function create(){
+ const code='MVR-'+rnd(16).match(/.{4}/g).join('-'),{email,password}=await creds(code);
+ const {data,error}=await sb.auth.signUp({email,password});if(error)throw error;
+ if(!data.session)throw new Error('In Supabase Auth settings, turn off "Confirm email".');
+ const kp=await cr.generateKey(ECK,true,['deriveKey']),priv=await cr.exportKey('jwk',kp.privateKey),pub=b64(await cr.exportKey('raw',kp.publicKey));
+ const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await cr.encrypt({name:'AES-GCM',iv},await wk(code),enc.encode(JSON.stringify(priv)));
+ for(let i=0;i<5;i++){const mid='MAEVRO-'+rnd(6);
+  const {error:e}=await sb.from('profiles').insert({id:data.user.id,maevro_id:mid,public_key:pub,wrapped_key:b64(iv)+'.'+b64(ct)});
+  if(!e){S.id=mid;me=data.user.id;PK=kp.privateKey;localStorage.setItem('maevro.k',JSON.stringify(priv));S.msgs={};save();newCode=code;sub();return}
+  if(e.code!=='23505')throw e}
+ throw new Error('Could not create an ID. Try again.')}
+async function signin(code){
+ const {c,email,password}=await creds(code),{data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw new Error('Code not recognised.');
+ const {data:p,error:e}=await sb.from('profiles').select('maevro_id,wrapped_key').eq('id',data.user.id).single();if(e)throw e;
+ const [iv,ct]=p.wrapped_key.split('.');
+ const priv=JSON.parse(dec.decode(await cr.decrypt({name:'AES-GCM',iv:ub(iv)},await wk(c),ub(ct))));
+ localStorage.setItem('maevro.k',JSON.stringify(priv));S.id=p.maevro_id;save()}
+async function start(){
+ const {data:{session}}=await sb.auth.getSession(),k=localStorage.getItem('maevro.k');if(!session||!k)return;
+ me=session.user.id;PK=await cr.importKey('jwk',JSON.parse(k),ECK,false,['deriveKey']);await loadAll();sub()}
+async function logout(){try{await sb.auth.signOut()}catch(e){}localStorage.removeItem(KEY);localStorage.removeItem('maevro.k');location.reload()}
+async function prof(uid){if(!PR[uid]){const {data}=await sb.from('profiles').select('id,maevro_id,public_key').eq('id',uid).single();if(!data)return null;
+ const pub=await cr.importKey('raw',ub(data.public_key),ECK,false,[]);data.sk=await cr.deriveKey({name:'ECDH',public:pub},PK,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);PR[uid]=data}
+ return PR[uid]}
+async function ensure(uid,name){const p=await prof(uid);let c=S.contacts.find(x=>x.id==uid);if(!c){c={id:uid,mid:p.maevro_id,name:name||''};S.contacts.push(c)}else if(name)c.name=name;save()}
+async function addContact(mid,name){try{const {data}=await sb.from('profiles').select('id').eq('maevro_id',mid).single();if(!data)return null;await ensure(data.id,name);return data.id}catch(e){return null}}
+async function addRow(r){const o=r.sender==me,uid=o?r.recipient:r.sender,p=await prof(uid);if(!p)return;await ensure(uid);
+ const L=S.msgs[uid]??=[];if(L.find(m=>m.id==r.id))return uid;let x;
+ try{x=dec.decode(await cr.decrypt({name:'AES-GCM',iv:ub(r.nonce)},p.sk,ub(r.ciphertext)))}catch(e){x='[Could not decrypt]'}
+ L.push({id:r.id,t:+new Date(r.created_at),x,o:o?1:0,s:cap(r.status)});return uid}
+const ack=(id,s)=>sb.from('messages').update({status:s}).eq('id',id);
+async function markSeen(uid){if(!me)return;await sb.from('messages').update({status:'seen'}).eq('sender',uid).eq('recipient',me).neq('status','seen')}
+async function loadAll(){S.msgs={};S.unread={};const {data,error}=await sb.from('messages').select('*').order('created_at');
+ if(error){toast('Could not load messages');return}
+ for(const r of data){await addRow(r);if(r.recipient==me&&r.status!='seen')S.unread[r.sender]=(S.unread[r.sender]||0)+1;if(r.recipient==me&&r.status=='sent')ack(r.id,'delivered')}
+ save();draw()}
+async function sendMsg(uid,x){try{const p=await prof(uid),iv=crypto.getRandomValues(new Uint8Array(12)),ct=await cr.encrypt({name:'AES-GCM',iv},p.sk,enc.encode(x));
+ const {data,error}=await sb.from('messages').insert({recipient:uid,ciphertext:b64(ct),nonce:b64(iv)}).select().single();if(error)throw error;
+ await addRow(data);save();draw();const l=document.getElementById('ml');if(l)l.scrollTop=l.scrollHeight}catch(e){toast('Not sent. Check your connection.')}}
+function sub(){sb.channel('m')
+ .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},async p=>{const r=p.new,uid=await addRow(r);if(!uid)return;
+  if(r.recipient==me){if(cur==uid)markSeen(uid);else{S.unread[uid]=(S.unread[uid]||0)+1;ack(r.id,'delivered')}}save();draw()})
+ .on('postgres_changes',{event:'UPDATE',schema:'public',table:'messages'},p=>{for(const L of Object.values(S.msgs)){const m=L.find(x=>x.id==p.new.id);if(m)m.s=cap(p.new.status)}draw()})
+ .subscribe(st=>{live=st=='SUBSCRIBED';draw()})}
+function authView(){
+ if(newCode)return`<main><div class="top" style="justify-content:center"><h1 class="mid">Your code</h1></div><p class="ctr" style="color:var(--mute)">This code is your password. Save it now. It cannot be recovered.</p><div class="card" style="padding:20px;margin:20px 0;text-align:center;font-weight:700">${newCode}</div><button class="btn" style="width:100%" id="cc2">Copy code</button><button class="btn" style="width:100%;margin-top:10px" id="ct">I have saved it</button></main>`;
+ return`<main><div class="top" style="justify-content:center"><h1 class="big">MAEVRO</h1></div><p class="ctr" style="color:var(--mute)">Private messages, encrypted on your device.</p><div style="display:flex;flex-direction:column;gap:10px;padding:24px 0"><button class="btn" id="mk">Create account</button><input id="cd" placeholder="Enter your code" autocapitalize="characters" autocomplete="off" style="height:46px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font:inherit;background:var(--bg);color:var(--fg)"><button class="btn" id="si">Sign in</button><div class="err" id="ae"></div></div></main>`}
+function bindAuth(g){
+ g('#mk')&&(g('#mk').onclick=async()=>{g('#ae').textContent='Creating...';try{await create();draw()}catch(e){g('#ae').textContent=e.message||'Failed'}});
+ g('#si')&&(g('#si').onclick=async()=>{g('#ae').textContent='Signing in...';try{await signin(g('#cd').value);await start();draw()}catch(e){g('#ae').textContent=e.message||'Failed'}});
+ g('#cc2')&&(g('#cc2').onclick=()=>navigator.clipboard.writeText(newCode).then(()=>toast('Code copied'),()=>toast('Copy failed')));
+ g('#ct')&&(g('#ct').onclick=()=>{newCode='';draw()})}
+(async()=>{
+ if(!window.supabase||CFG.url.startsWith('YOUR_')){$.innerHTML='<main><div class="empty"><b>Setup needed</b>Add your Supabase URL and anon key to CFG in this file.</div></main>';return}
+ sb=supabase.createClient(CFG.url,CFG.key);try{await start()}catch(e){}draw()})();
+</script></body></html>
